@@ -1,0 +1,1 @@
+{ "name": "local-factory-scratch", "private": true, "type": "module", "scripts": { "test": "bun test", "verify": "bun test" } }
