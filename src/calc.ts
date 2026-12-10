@@ -9,6 +9,7 @@ export function avg(xs: number[]): number {
   return sum(xs) / xs.length
 }
 
+/** part as a percentage of total. Throws on a total of 0, non-finite input, or a result too large to represent. */
 export function pct(part: number, total: number): number {
   if (!Number.isFinite(part) || !Number.isFinite(total)) {
     throw new Error("pct needs finite numbers")
