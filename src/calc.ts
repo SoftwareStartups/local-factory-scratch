@@ -8,3 +8,9 @@ export function avg(xs: number[]): number {
   if (xs.length === 0) throw new Error("avg of empty list")
   return sum(xs) / xs.length
 }
+
+/** Limits x to the inclusive range lo..hi. Throws when lo > hi. */
+export function clamp(x: number, lo: number, hi: number): number {
+  if (lo > hi) throw new Error(`clamp: lo (${lo}) > hi (${hi})`)
+  return Math.min(Math.max(x, lo), hi)
+}
