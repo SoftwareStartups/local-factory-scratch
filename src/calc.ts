@@ -9,8 +9,9 @@ export function avg(xs: number[]): number {
   return sum(xs) / xs.length
 }
 
-/** Limits x to the inclusive range lo..hi. Throws when lo > hi. */
+/** Limits x to the inclusive range lo..hi. Throws when lo > hi or when x, lo or hi is NaN. */
 export function clamp(x: number, lo: number, hi: number): number {
+  if (Number.isNaN(x) || Number.isNaN(lo) || Number.isNaN(hi)) throw new Error("clamp: NaN argument")
   if (lo > hi) throw new Error(`clamp: lo (${lo}) > hi (${hi})`)
   return Math.min(Math.max(x, lo), hi)
 }

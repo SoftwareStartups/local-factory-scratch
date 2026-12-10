@@ -13,3 +13,8 @@ test("clamp at bounds", () => {
 })
 test("clamp with lo === hi", () => expect(clamp(7, 3, 3)).toBe(3))
 test("clamp throws when lo > hi", () => expect(() => clamp(1, 5, 2)).toThrow())
+test("clamp throws when x is NaN", () => expect(() => clamp(NaN, 0, 1)).toThrow())
+test("clamp throws when a bound is NaN", () => {
+  expect(() => clamp(5, NaN, 10)).toThrow()
+  expect(() => clamp(5, 0, NaN)).toThrow()
+})
