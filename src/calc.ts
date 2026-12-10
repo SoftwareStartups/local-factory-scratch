@@ -8,9 +8,14 @@ export function avg(xs: number[]): number {
 }
 
 export function pct(part: number, total: number): number {
-  if (total === 0) throw new Error("pct with total 0")
   if (!Number.isFinite(part) || !Number.isFinite(total)) {
     throw new Error("pct needs finite numbers")
   }
-  return (part * 100) / total
+  if (total === 0) throw new Error("pct with total 0")
+  // Multiply first so whole-number ratios stay exact (7/100 -> 7, not
+  // 7.000000000000001); divide first only if part * 100 overflows.
+  let result = (part * 100) / total
+  if (!Number.isFinite(result)) result = (part / total) * 100
+  if (!Number.isFinite(result)) throw new Error("pct result out of range")
+  return result
 }

@@ -19,4 +19,16 @@ test("pct with non-finite input throws", () => {
   expect(() => pct(1, -Infinity)).toThrow()
   expect(() => pct(NaN, 5)).toThrow()
   expect(() => pct(Infinity, 5)).toThrow()
+  expect(() => pct(-Infinity, 5)).toThrow()
+})
+test("pct with non-finite part and total 0 reports the non-finite input", () => {
+  expect(() => pct(NaN, 0)).toThrow("pct needs finite numbers")
+  expect(() => pct(Infinity, 0)).toThrow("pct needs finite numbers")
+})
+test("pct does not overflow on large finite inputs", () => {
+  expect(pct(1e307, 1e307)).toBe(100)
+  expect(pct(-1e307, 1e308)).toBeCloseTo(-10)
+})
+test("pct with a result too large to represent throws", () => {
+  expect(() => pct(1, 1e-320)).toThrow("pct result out of range")
 })
