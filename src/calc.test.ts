@@ -8,7 +8,7 @@ test("pct", () => expect(pct(1, 4)).toBe(25))
 test("pct of zero part", () => expect(pct(0, 5)).toBe(0))
 test("pct above 100", () => expect(pct(3, 2)).toBe(150))
 test("pct with a negative total", () => expect(pct(1, -4)).toBe(-25))
-test("pct with total 0 throws",() => expect(() => pct(1, 0)).toThrow())
+test("pct with total 0 throws", () => expect(() => pct(1, 0)).toThrow())
 test("pct is exact for whole-number ratios", () => {
   expect(pct(7, 100)).toBe(7)
   expect(pct(29, 100)).toBe(29)
